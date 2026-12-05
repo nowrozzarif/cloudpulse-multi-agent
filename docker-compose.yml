@@ -1,0 +1,21 @@
+services:
+  caddy:
+    image: caddy:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+  multi_agent_api:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./reports:/app/reports
+      - ./data:/app/data
+volumes:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,3 @@
+agents.yourdomain.com {
+    reverse_proxy multi_agent_api:8000
+}
